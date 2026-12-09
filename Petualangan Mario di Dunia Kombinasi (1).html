@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<title>Petualangan Mario di Dunia Kombinasi</title>
+<meta name="claude:search" content="Media pembelajaran interaktif Matematika materi Kombinasi untuk siswa SMA kelas XII bertema Super Mario Bros. Berisi tujuan belajar, materi, contoh soal, 10 latihan pilihan ganda dengan skor otomatis, refleksi, dan penutup. Tampilan seperti game platformer."/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Press+Start+2P&display=swap">
+<style>
+:root{--red:#e52521;--blue:#049cd8;--yellow:#fbd000;--green:#43b047;--dgreen:#2a7d2e;--brick:#c84c0c;--ink:#1d2340;--paper:#fffdf4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;font-family:'Fredoka',system-ui,sans-serif;color:var(--ink);background:linear-gradient(#5c94fc 0,#9bc4ff 70%,#d8ecff 100%) fixed;min-height:100vh;font-size:17px;line-height:1.5}
+.px{font-family:'Press Start 2P','Courier New',monospace;line-height:1.5}
+.cloud{position:fixed;width:110px;height:36px;background:#fff;border-radius:40px;opacity:.9;z-index:0;animation:drift 60s linear infinite}
+.cloud::before,.cloud::after{content:"";position:absolute;background:#fff;border-radius:50%}
+.cloud::before{width:50px;height:50px;left:16px;top:-24px}.cloud::after{width:38px;height:38px;left:56px;top:-14px}
+@keyframes drift{from{transform:translateX(-160px)}to{transform:translateX(110vw)}}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--red);border-bottom:5px solid #8f1210;display:flex;align-items:center;gap:8px;padding:6px 10px;overflow-x:auto}
+header .logo{font-size:11px;color:#fff;white-space:nowrap}
+nav{display:flex;gap:6px;flex:1}
+nav button{font:600 14px 'Fredoka',sans-serif;border:3px solid #7a5a00;background:var(--yellow);color:var(--ink);border-radius:10px;padding:5px 10px;cursor:pointer;white-space:nowrap;min-height:38px}
+nav button.on{background:#fff;border-color:var(--ink)}
+#snd{background:#fff;border-color:var(--ink)}
+main{position:relative;z-index:1;max-width:1040px;margin:0 auto;padding:16px 14px 110px}
+.page{display:none}.page.show{display:block;animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{opacity:0;transform:translateY(30px) scale(.97)}to{opacity:1;transform:none}}
+.card{background:var(--paper);border:5px solid var(--ink);border-radius:18px;padding:18px;box-shadow:0 8px 0 rgba(29,35,64,.35);margin-bottom:18px}
+.card h2{margin:0 0 10px;font-size:1.45rem}
+h1.px{font-size:clamp(16px,3.6vw,30px);color:#fff;text-shadow:4px 4px 0 var(--ink);margin:6px 0 14px;text-align:center}
+.cols{display:grid;gap:16px;align-items:center}
+@media (orientation:landscape) and (min-width:700px){.cols{grid-template-columns:1fr 1fr}.cols.r{grid-template-columns:1.3fr 1fr}}
+.btn{font:700 18px 'Fredoka',sans-serif;border:4px solid var(--ink);border-bottom-width:8px;border-radius:14px;padding:10px 20px;cursor:pointer;color:#fff;background:var(--green);min-height:48px;transition:transform .08s}
+.btn:active{transform:translateY(4px);border-bottom-width:4px}
+.btn.red{background:var(--red)}.btn.blue{background:var(--blue)}.btn.gold{background:var(--yellow);color:var(--ink)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px}
+input[type=text],textarea{width:100%;font:600 18px 'Fredoka',sans-serif;border:4px solid var(--ink);border-radius:12px;padding:10px;background:#fff}
+.stage{position:relative;height:210px;border-radius:14px;background:linear-gradient(#5c94fc,#bfe0ff);border:4px solid var(--ink);overflow:hidden}
+.ground{position:absolute;left:0;right:0;bottom:0;height:44px;background:repeating-linear-gradient(90deg,var(--brick) 0 38px,#8a2f00 38px 41px);border-top:5px solid #e8a060}
+.pipe{position:absolute;bottom:44px;width:62px;height:70px;background:var(--green);border:4px solid var(--dgreen);border-radius:4px}
+.pipe::before{content:"";position:absolute;left:-10px;right:-10px;top:-4px;height:24px;background:var(--green);border:4px solid var(--dgreen);border-radius:5px}
+.hero{position:absolute;bottom:44px;left:50%;width:84px;transform:translateX(-50%);animation:hop 1.1s ease-in-out infinite}
+@keyframes hop{0%,100%{bottom:44px}45%{bottom:92px}}
+.float{position:absolute;font-size:34px;animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px)}}
+.say{background:#fff;border:4px solid var(--ink);border-radius:16px;padding:10px 14px;font-weight:600}
+.goals li{margin:8px 0;padding:8px 12px;background:#fff6c4;border:3px solid var(--ink);border-radius:12px;list-style:none}
+.formula{font:700 clamp(22px,5vw,38px) 'Fredoka',sans-serif;text-align:center;background:var(--ink);color:var(--yellow);border-radius:14px;padding:16px 10px;margin:10px 0;overflow-x:auto}
+.cmp{display:grid;gap:12px}
+@media (min-width:600px){.cmp{grid-template-columns:1fr 1fr}}
+.cmp>div{border:4px solid var(--ink);border-radius:14px;padding:12px}
+.cmp .k{background:#d6f5d6}.cmp .p{background:#ffe0dd}
+.sol{background:#eef7ff;border:3px dashed var(--blue);border-radius:12px;padding:12px;margin-top:10px;display:none}
+.sol.show{display:block}
+.sol p{margin:4px 0}
+.coin{position:fixed;font-size:42px;z-index:60;pointer-events:none;animation:coin 1s ease-out forwards}
+@keyframes coin{0%{transform:translateY(0) scale(.6);opacity:1}60%{transform:translateY(-110px) scale(1.2) rotateY(540deg)}100%{transform:translateY(-70px) scale(1);opacity:0}}
+.bar{height:20px;background:#fff;border:4px solid var(--ink);border-radius:12px;overflow:hidden;margin:6px 0 12px}
+.bar i{display:block;height:100%;width:0;background:repeating-linear-gradient(45deg,var(--yellow) 0 10px,#e0b400 10px 20px);transition:width .4s}
+.opt{display:flex;gap:10px;align-items:center;width:100%;text-align:left;font:600 17px 'Fredoka',sans-serif;background:#fff;border:4px solid var(--ink);border-radius:12px;padding:10px;margin:8px 0;cursor:pointer;min-height:48px}
+.opt b{flex:none;width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center}
+.opt.ok{background:#c9f2c9;border-color:var(--dgreen)}.opt.no{background:#ffd0cc;border-color:var(--red)}
+.opt:disabled{cursor:default}
+.fb{padding:10px 12px;border-radius:12px;font-weight:600;margin-top:8px}
+.fb.ok{background:#c9f2c9}.fb.no{background:#ffd0cc}
+.score{display:flex;justify-content:space-between;gap:8px;font-weight:700}
+.big{font-size:clamp(46px,12vw,86px);font-weight:700;text-align:center;color:var(--red);text-shadow:3px 3px 0 var(--ink);margin:0}
+.q{margin:14px 0}.q p{margin:4px 0;font-weight:600}
+.ch{display:flex;flex-wrap:wrap;gap:6px}
+.ch label{border:3px solid var(--ink);border-radius:20px;padding:4px 12px;background:#fff;cursor:pointer}
+.ch input{margin-right:6px}
+.ch label:has(input:checked){background:var(--yellow)}
+.modal{position:fixed;inset:0;background:rgba(10,15,40,.65);display:none;place-items:center;z-index:50;padding:16px}
+.modal.show{display:grid}.modal .card{max-width:520px;max-height:85vh;overflow:auto;margin:0}
+.star{font-size:70px;text-align:center;animation:spin 3s ease-in-out infinite}
+@keyframes spin{50%{transform:rotate(15deg) scale(1.15)}}
+:focus-visible{outline:4px solid var(--ink);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#fffdf4}}
+</style></head><body>
+<div class="cloud" style="top:12%"></div><div class="cloud" style="top:30%;animation-duration:90s;animation-delay:-30s;transform:scale(.7)"></div>
+
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="mario" viewBox="0 0 84 100"><rect x="14" y="4" width="50" height="16" rx="6" fill="#e52521"/><rect x="10" y="16" width="64" height="8" rx="3" fill="#e52521"/><circle cx="38" cy="12" r="7" fill="#fff"/><text x="38" y="17" font-size="11" text-anchor="middle" font-weight="700" fill="#e52521">M</text><rect x="14" y="24" width="52" height="30" rx="10" fill="#f9c490"/><rect x="6" y="30" width="10" height="14" rx="4" fill="#f9c490"/><circle cx="48" cy="36" r="4" fill="#1d2340"/><path d="M26 47q16-10 34 0q-8 6-17 2q-9 4-17-2z" fill="#4a2a10"/><rect x="62" y="38" width="8" height="8" rx="3" fill="#f9c490"/><rect x="14" y="54" width="48" height="26" rx="6" fill="#049cd8"/><rect x="10" y="54" width="14" height="22" rx="6" fill="#e52521"/><circle cx="30" cy="62" r="3" fill="#fbd000"/><circle cx="48" cy="62" r="3" fill="#fbd000"/><rect x="14" y="80" width="18" height="12" rx="5" fill="#6a3a12"/><rect x="40" y="80" width="22" height="12" rx="5" fill="#6a3a12"/></symbol></defs></svg>
+
+<header><span class="px logo">MARIO &#9733; KOMBINASI</span>
+<nav id="nav"></nav><button id="snd" aria-label="Suara" title="Suara">&#128266;</button></header>
+
+<main>
+<!-- HOME -->
+<section class="page show" id="home">
+<h1 class="px">PETUALANGAN MARIO DI DUNIA KOMBINASI</h1>
+<div class="stage" aria-hidden="true"><span class="float" style="left:12%;top:20px">&#127812;</span><span class="float" style="left:30%;top:50px;animation-delay:.4s">&#129689;</span><span class="float" style="right:28%;top:30px;animation-delay:.8s">&#11088;</span><span class="float" style="right:10%;top:60px">&#127984;</span>
+<div class="pipe" style="left:8%"></div><div class="pipe" style="right:22%;height:50px"></div><svg class="hero"><use href="#mario"/></svg><svg class="hero" style="display:none"></svg><div class="ground"></div></div>
+<div class="card" style="margin-top:18px">
+<p style="margin:0 0 8px"><b>Mata pelajaran:</b> Matematika &nbsp; <b>Materi:</b> Kombinasi &nbsp; <b>Sasaran:</b> Siswa SMA kelas XII</p>
+<label for="nama"><b>Siapa namamu, petualang?</b></label>
+<input type="text" id="nama" maxlength="30" placeholder="Ketik namamu di sini" autocomplete="name">
+<div class="row"><button class="btn" id="mulai">MULAI BELAJAR</button><button class="btn blue" id="petunjuk">PETUNJUK PENGGUNAAN</button></div>
+</div></section>
+
+<!-- TUJUAN -->
+<section class="page" id="tujuan"><div class="card"><div class="cols">
+<div class="stage" style="height:230px" aria-hidden="true"><svg class="hero" style="width:90px;left:30%;animation:none"><use href="#mario"/></svg><div style="position:absolute;right:6%;top:24px;width:46%;background:#c8863f;border:4px solid #6a3a12;border-radius:8px;padding:8px;text-align:center;font-weight:700;font-size:15px">PAPAN TUJUAN<br>&#11088;&#11088;&#11088;</div><div style="position:absolute;right:26%;top:100px;width:8px;height:70px;background:#6a3a12"></div><div class="ground"></div></div>
+<div><h2>Tujuan Pembelajaran</h2><div class="say" id="sapa"></div></div></div>
+<p><b>Setelah mengikuti pembelajaran, kamu diharapkan mampu:</b></p>
+<ol class="goals" style="padding:0">
+<li>&#127812; Menjelaskan pengertian kombinasi dengan benar.</li>
+<li>&#129689; Memahami konsep kombinasi dalam kehidupan sehari-hari.</li>
+<li>&#11088; Menjelaskan perbedaan kombinasi dan permutasi.</li>
+<li>&#127984; Memahami dan menggunakan rumus kombinasi.</li>
+<li>&#127937; Menyelesaikan permasalahan matematika yang berkaitan dengan kombinasi secara tepat.</li></ol>
+<div class="row"><button class="btn" data-go="materi">LANJUT KE MATERI</button></div></div></section>
+
+<!-- MATERI -->
+<section class="page" id="materi">
+<div class="card"><h2>A. Pengertian Kombinasi</h2>
+<p><b>Kombinasi</b> adalah cara memilih beberapa objek dari sekumpulan objek <b>tanpa memperhatikan urutan</b>.</p>
+<div class="say">&#127812; Contoh: Mario ingin memilih 2 teman dari 4 teman (Luigi, Peach, Toad, Yoshi) untuk ikut berpetualang. Memilih <i>Mario-Luigi</i> dan <i>Luigi-Mario</i> dianggap sama, karena urutan tidak diperhatikan.</div></div>
+<div class="card"><h2>B. Rumus Kombinasi</h2>
+<div class="formula">C(n,r) = n! / ( r! (n &minus; r)! )</div>
+<ul><li><b>n</b> = jumlah seluruh objek</li><li><b>r</b> = jumlah objek yang dipilih (r &le; n)</li><li><b>!</b> = faktorial, misalnya 4! = 4 &times; 3 &times; 2 &times; 1 = 24</li></ul></div>
+<div class="card"><h2>C. Kombinasi dan Permutasi</h2>
+<div class="cmp"><div class="k"><b>Kombinasi</b><br>Urutan <b>tidak</b> diperhatikan.<br>AB sama dengan BA.<br><code>C(n,r) = n! / (r!(n&minus;r)!)</code></div>
+<div class="p"><b>Permutasi</b><br>Urutan <b>diperhatikan</b>.<br>AB berbeda dengan BA.<br><code>P(n,r) = n! / (n&minus;r)!</code></div></div>
+<div class="say" style="margin-top:12px"><b>Contoh:</b> Dari huruf A, B, C dipilih 2 huruf.<br>Kombinasi: AB, AC, BC &rarr; <b>3 cara</b>.<br>Permutasi: AB, BA, AC, CA, BC, CB &rarr; <b>6 cara</b>.<br>Ketua dan wakil (urutan penting) = permutasi. Memilih 2 anggota tim (urutan tidak penting) = kombinasi.</div>
+<div class="row"><button class="btn" data-go="contoh">LIHAT CONTOH SOAL</button></div></div></section>
+
+<!-- CONTOH -->
+<section class="page" id="contoh">
+<div class="card"><h2>Contoh Soal 1</h2>
+<p>Mario memiliki 5 jenis jamur berbeda. Mario ingin memilih 2 jamur untuk dibawa dalam petualangan. Berapa banyak cara memilih jamur tersebut?</p>
+<button class="btn gold" data-sol="s1">TAMPILKAN PENYELESAIAN</button>
+<div class="sol" id="s1"><p><b>Diketahui:</b> n = 5, r = 2</p><p>C(5,2) = 5! / (2! (5 &minus; 2)!)</p><p>= 5! / (2! &times; 3!)</p><p>= (5 &times; 4) / (2 &times; 1)</p><p>= 10</p><p><b>Jadi, terdapat 10 cara memilih jamur.</b></p></div></div>
+<div class="card"><h2>Contoh Soal 2</h2>
+<p>Dalam sebuah kelompok terdapat 6 pemain. Akan dipilih 3 pemain untuk mengikuti tantangan Mario. Berapa banyak cara memilih pemain tersebut?</p>
+<button class="btn gold" data-sol="s2">TAMPILKAN PENYELESAIAN</button>
+<div class="sol" id="s2"><p><b>Diketahui:</b> n = 6, r = 3</p><p>C(6,3) = 6! / (3! (6 &minus; 3)!)</p><p>= 6! / (3! &times; 3!)</p><p>= (6 &times; 5 &times; 4) / (3 &times; 2 &times; 1)</p><p>= 20</p><p><b>Jadi, terdapat 20 cara memilih pemain.</b></p></div></div>
+<div class="row"><button class="btn" data-go="latihan">MULAI LATIHAN SOAL</button></div></section>
+
+<!-- LATIHAN -->
+<section class="page" id="latihan"><div class="card" id="quiz"></div></section>
+
+<!-- REFLEKSI -->
+<section class="page" id="refleksi"><div class="card">
+<div class="cols r"><div><h2>Refleksi Pembelajaran</h2><p>Petualangan hampir selesai. Mario sedang beristirahat, ayo ceritakan pengalamanmu.</p></div>
+<div class="stage" style="height:150px" aria-hidden="true"><svg class="hero" style="width:70px;left:35%;animation:none"><use href="#mario"/></svg><span class="float" style="right:12%;top:20px">&#128564;</span><div class="ground"></div></div></div>
+<form id="rf" onsubmit="return false"></form>
+<div class="q"><p>Kesan dan pesan setelah mengikuti pembelajaran:</p><textarea id="kesan" rows="3" placeholder="Tulis kesan dan pesanmu..."></textarea></div>
+<div class="row"><button class="btn red" id="kirim">KIRIM REFLEKSI</button></div>
+<div id="rfmsg" class="fb ok" style="display:none;margin-top:12px"></div></div></section>
+
+<!-- PENUTUP -->
+<section class="page" id="penutup"><div class="card" style="text-align:center">
+<div class="star">&#11088;</div>
+<h2 class="px" style="font-size:clamp(13px,3vw,20px);color:var(--red)">SELAMAT! KAMU TELAH MENYELESAIKAN PETUALANGAN DI DUNIA KOMBINASI!</h2>
+<div class="stage" style="height:150px;max-width:420px;margin:12px auto" aria-hidden="true"><svg class="hero" style="width:70px"><use href="#mario"/></svg><span class="float" style="left:12%;top:20px">&#127984;</span><span class="float" style="right:12%;top:20px">&#127775;</span><div class="ground"></div></div>
+<p class="say">Teruslah belajar dan jangan takut menghadapi tantangan matematika. Setiap soal adalah petualangan baru!</p>
+<div class="row"><button class="btn blue" data-go="home">KEMBALI KE BERANDA</button><button class="btn gold" id="ulang">ULANGI PEMBELAJARAN</button></div></div></section>
+</main>
+
+<div class="modal" id="mod"><div class="card"><h2>Petunjuk Penggunaan</h2>
+<ol><li>Isi namamu, lalu tekan <b>MULAI BELAJAR</b>.</li><li>Ikuti halaman secara berurutan lewat menu di atas atau tombol di bawah tiap halaman.</li><li>Baca materi, lalu buka penyelesaian contoh soal.</li><li>Di Latihan Soal, pilih satu jawaban (A sampai E). Tiap jawaban benar bernilai 10 poin, maksimal 100.</li><li>Isi refleksi, lalu lihat halaman penutup.</li><li>Tombol &#128266; di pojok atas menyalakan atau mematikan efek suara.</li></ol>
+<div class="row"><button class="btn" id="tutup">MENGERTI</button></div></div></div>
+
+<script>
+var $=function(s){return document.querySelector(s)},$$=function(s){return [].slice.call(document.querySelectorAll(s))};
+var pages=[['home','Beranda'],['tujuan','Tujuan'],['materi','Materi'],['contoh','Contoh'],['latihan','Latihan'],['refleksi','Refleksi'],['penutup','Penutup']];
+var nama='',sound=true,ctx=null;
+$('#nav').innerHTML=pages.map(function(p){return '<button data-go="'+p[0]+'">'+p[1]+'</button>'}).join('');
+function beep(f,d,t){if(!sound)return;try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();var o=ctx.createOscillator(),g=ctx.createGain();o.type=t||'square';o.frequency.value=f;g.gain.value=.06;o.connect(g);g.connect(ctx.destination);o.start();g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+d);o.stop(ctx.currentTime+d)}catch(e){}}
+function sfxCoin(){beep(988,.08);setTimeout(function(){beep(1319,.3)},80)}
+function sfxBad(){beep(220,.25,'sawtooth')}
+function sfxClick(){beep(660,.07)}
+function coins(e,em){var r=e&&e.target&&e.target.getBoundingClientRect?e.target.getBoundingClientRect():{left:innerWidth/2,top:innerHeight/2,width:0};for(var i=0;i<3;i++){var c=document.createElement('div');c.className='coin';c.textContent=em||'\uD83E\uDE99';c.style.left=(r.left+r.width/2-20+(i-1)*34)+'px';c.style.top=(r.top-20)+'px';c.style.animationDelay=(i*.1)+'s';document.body.appendChild(c);setTimeout(function(x){x.remove()},1400,c)}}
+function go(id){$$('.page').forEach(function(p){p.classList.toggle('show',p.id===id)});$$('nav button').forEach(function(b){b.classList.toggle('on',b.dataset.go===id)});window.scrollTo({top:0,behavior:'smooth'});sfxClick();if(id==='tujuan')$('#sapa').textContent='Halo, '+(nama||'Petualang')+'! Aku Mario. Ayo kita lihat apa yang akan kamu capai di dunia kombinasi ini.'}
+document.addEventListener('click',function(e){var t=e.target.closest('[data-go]');if(t)go(t.dataset.go);var s=e.target.closest('[data-sol]');if(s){$('#'+s.dataset.sol).classList.add('show');s.disabled=true;sfxCoin();coins(e)}});
+$('#mulai').onclick=function(){nama=$('#nama').value.trim();if(!nama){$('#nama').focus();$('#nama').placeholder='Isi namamu dulu ya!';beep(220,.2);return}go('tujuan')};
+$('#petunjuk').onclick=function(){$('#mod').classList.add('show')};$('#tutup').onclick=function(){$('#mod').classList.remove('show')};
+$('#snd').onclick=function(){sound=!sound;this.innerHTML=sound?'&#128266;':'&#128263;';sfxClick()};
+
+var Q=[
+['Kombinasi adalah ...',['Penyusunan objek dengan memperhatikan urutan.','Pemilihan objek tanpa memperhatikan urutan.','Pengurangan beberapa objek.','Perkalian dua bilangan.','Pembagian beberapa objek.'],1,'Kombinasi adalah cara memilih objek tanpa memperhatikan urutan. Jawaban yang benar B.'],
+['Rumus kombinasi yang benar adalah ...',['C(n,r) = n! / r!','C(n,r) = n! / (n-r)!','C(n,r) = n! / (r!(n-r)!)','C(n,r) = r! / n!','C(n,r) = n \u00D7 r'],2,'Rumus kombinasi: C(n,r) = n! / (r!(n-r)!). Pilihan B adalah rumus permutasi.'],
+['Nilai dari C(5,2) adalah ...',['5','8','10','15','20'],2,'C(5,2) = 5!/(2!\u00D73!) = (5\u00D74)/(2\u00D71) = 10.'],
+['Nilai dari C(6,2) adalah ...',['10','12','15','18','20'],2,'C(6,2) = 6!/(2!\u00D74!) = (6\u00D75)/(2\u00D71) = 15.'],
+['Mario memiliki 7 teman dan ingin memilih 2 orang untuk membantu petualangannya. Banyak cara memilih teman adalah ...',['14','21','28','35','42'],1,'C(7,2) = (7\u00D76)/(2\u00D71) = 21.'],
+['Nilai dari C(8,3) adalah ...',['28','35','48','56','64'],3,'C(8,3) = (8\u00D77\u00D76)/(3\u00D72\u00D71) = 336/6 = 56.'],
+['Dari 5 jenis bunga, akan dipilih 3 jenis bunga untuk menghias kastil Mario. Banyak cara memilihnya adalah ...',['5','8','10','15','20'],2,'C(5,3) = (5\u00D74\u00D73)/(3\u00D72\u00D71) = 10.'],
+['Dalam sebuah kelompok terdapat 10 siswa. Akan dipilih 4 siswa untuk mengikuti perlombaan. Banyak cara memilih siswa adalah ...',['120','180','200','210','240'],3,'C(10,4) = (10\u00D79\u00D78\u00D77)/(4\u00D73\u00D72\u00D71) = 5040/24 = 210.'],
+['Nilai dari C(9,4) adalah ...',['84','96','108','126','144'],3,'C(9,4) = (9\u00D78\u00D77\u00D76)/(4\u00D73\u00D72\u00D71) = 3024/24 = 126.'],
+['Dalam sebuah tim terdapat 12 pemain. Pelatih ingin memilih 5 pemain untuk mengikuti tantangan tanpa menentukan posisi atau urutan pemain. Banyak cara memilih pemain adalah ...',['660','720','792','840','950'],2,'Urutan tidak penting, jadi kombinasi. C(12,5) = (12\u00D711\u00D710\u00D79\u00D78)/(5\u00D74\u00D73\u00D72\u00D71) = 95040/120 = 792.']];
+var qi=0,sc=0,done=false,L='ABCDE';
+function renderQ(){var box=$('#quiz');if(qi>=Q.length){var cat=sc>=90?['Super Star','\u2B50 Luar biasa! Kamu menguasai kombinasi.']:sc>=70?['Pahlawan Kerajaan','\uD83C\uDF44 Bagus! Sedikit lagi sempurna.']:sc>=50?['Petualang','\uD83E\uDE99 Cukup baik. Pelajari lagi bagian yang masih keliru.']:['Pemula','\uD83C\uDFF0 Ayo ulangi materi dan coba lagi, kamu pasti bisa!'];
+box.innerHTML='<h2>Hasil Latihan'+(nama?', '+nama:'')+'</h2><p class="big">'+sc+'</p><p style="text-align:center;font-weight:700;margin:0">dari 100 &middot; '+sc/10+' soal benar</p><div class="say" style="margin-top:12px;text-align:center"><b>Kategori: '+cat[0]+'</b><br>'+cat[1]+'</div><div class="row"><button class="btn gold" id="ulq">ULANGI LATIHAN</button><button class="btn" data-go="refleksi">LANJUT KE REFLEKSI</button></div>';
+$('#ulq').onclick=function(){qi=0;sc=0;renderQ()};if(sc>=70)coins({target:$('.big')},'\u2B50');return}
+var q=Q[qi];done=false;
+box.innerHTML='<div class="score"><span>Soal '+(qi+1)+' dari 10</span><span>Skor: <span id="sk">'+sc+'</span></span></div><div class="bar"><i style="width:'+(qi*10)+'%"></i></div><h2 style="font-size:1.2rem">'+q[0]+'</h2>'+q[1].map(function(o,i){return '<button class="opt" data-i="'+i+'"><b>'+L[i]+'</b><span>'+o+'</span></button>'}).join('')+'<div id="fb"></div>';
+$$('.opt').forEach(function(b){b.onclick=function(e){if(done)return;done=true;var i=+b.dataset.i,ok=i===q[2];$$('.opt').forEach(function(x){x.disabled=true});$$('.opt')[q[2]].classList.add('ok');if(ok){sc+=10;sfxCoin();coins(e)}else{b.classList.add('no');sfxBad()}
+$('#sk').textContent=sc;$('.bar i').style.width=((qi+1)*10)+'%';
+$('#fb').innerHTML='<div class="fb '+(ok?'ok':'no')+'"><b>'+(ok?'Benar! +10 poin \u2B50':'Belum tepat. Jawaban yang benar: '+L[q[2]]+'.')+'</b><br>Pembahasan: '+q[3]+'</div><div class="row"><button class="btn" id="nx">'+(qi===9?'LIHAT NILAI AKHIR':'SOAL BERIKUTNYA')+'</button></div>';
+$('#nx').onclick=function(){qi++;renderQ();window.scrollTo({top:0,behavior:'smooth'})}}})}
+renderQ();
+
+var R=['Apakah kamu sudah memahami pengertian kombinasi?','Apakah kamu dapat membedakan kombinasi dan permutasi?','Apakah kamu sudah memahami rumus kombinasi?','Bagian materi mana yang paling mudah kamu pahami?','Bagian mana yang masih terasa sulit?','Apakah pembelajaran dengan tema permainan Mario membuat kamu lebih tertarik belajar matematika?'];
+var O=['Sangat paham','Paham','Cukup paham','Belum paham'];
+$('#rf').innerHTML=R.map(function(r,i){return '<div class="q"><p>'+(i+1)+'. '+r+'</p><div class="ch">'+O.map(function(o){return '<label><input type="radio" name="r'+i+'" value="'+o+'">'+o+'</label>'}).join('')+'</div></div>'}).join('');
+$('#kirim').onclick=function(e){var n=0;for(var i=0;i<6;i++)if(document.querySelector('input[name=r'+i+']:checked'))n++;var m=$('#rfmsg');m.style.display='block';
+if(n<6){m.className='fb no';m.textContent='Masih ada '+(6-n)+' pertanyaan yang belum dijawab. Lengkapi dulu ya.';sfxBad();return}
+m.className='fb ok';m.innerHTML='Terima kasih'+(nama?', '+nama:'')+'! Refleksimu sudah terkirim. <button class="btn" style="margin-left:6px" data-go="penutup">LANJUT</button>';sfxCoin();coins(e)};
+$('#ulang').onclick=function(){qi=0;sc=0;renderQ();$$('.sol').forEach(function(s){s.classList.remove('show')});$$('[data-sol]').forEach(function(b){b.disabled=false});$$('#rf input').forEach(function(i){i.checked=false});$('#kesan').value='';$('#rfmsg').style.display='none';go('tujuan')};
+go('home');
+</script></body></html>
